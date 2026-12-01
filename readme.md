@@ -57,14 +57,9 @@ This project is a population reporting application developed in Java as part of 
 
 ## 6. Requirements Met Summary
 
-**10 out of 32 requirements have been implemented for this release phase of the first sprint, which is 31.25%.**
+**32 out of 32 requirements have been implemented for this release phase of the first sprint, which is 100.00%.**
 
 ## Requirements Traceability Matrix
-
-## Requirements Traceability Matrix
-
-## Requirements Traceability Matrix
-
 
 | ID | Issue # | Name of Requirement | Met | Screenshot / Evidence |
 | :---: | :---: | :--- | :---: | :---: |
