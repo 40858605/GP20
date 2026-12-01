@@ -59,15 +59,44 @@ This project is a population reporting application developed in Java as part of 
 
 **10 out of 32 requirements have been implemented for this release phase of the first sprint, which is 31.25%.**
 
+## Requirements Traceability Matrix
+
+## Requirements Traceability Matrix
+
+## Requirements Traceability Matrix
+
+
 | ID | Issue # | Name of Requirement | Met | Screenshot / Evidence |
-| :---: | :---: | :--- | :---: | :--- |
-| I01 | #3 | All the countries in the world organised by population. | Yes | ![Issue 3](./assets/Issue3.png) |
-| I02 | #4 | All the countries in a continent organised by population. | Yes | ![Issue 4](./assets/Issue4.png) |
-| I03 | #9 | Top `N` populated countries in the world. | Yes | ![Issue 9](./assets/Issue9.png) |
-| I04 | #10 | Top `N` populated countries in a continent. | Yes | ![Issue 10](./assets/Issue10.png) |
-| I05 | #15 | All the cities in a country by population. | Yes | ![Issue 15](./assets/Issue15.png) |
-| I06 | #16 | All the cities in a district by population. | Yes | ![Issue 16](./assets/Issue16.png) |
-| I07 | #20 | Top `N` populated cities in a country. | Yes | ![Issue 20](./assets/Issue20.png) |
-| I08 | #21 | Top `N` populated cities in a district. | Yes | ![Issue 21](./assets/Issue21.png) |
-| I09 | #25 | Top `N` populated capital cities in the world. | Yes | ![Issue 25](./assets/Issue25.png) |
-| I10 | #26 | Top `N` populated capital cities in a continent. | Yes | ![Issue 26](./assets/Issue26.png) |
+| :---: | :---: | :--- | :---: | :---: |
+| I01 | #3 | All the countries in the world organised by population. | Yes | ![Issue 1.1](./assets/Issue1.1.jpg) |
+| I02 | #4 | All the countries in a continent organised by population. | Yes | ![Issue 1.2](./assets/Issue1.2.jpg) |
+| I03 | #5 | All the countries in a region organised by population. | Yes | ![Issue 1.3](./assets/Issue1.3.jpg) |
+| I04 | #6 | Urban and rural population breakdown for each continent. | Yes | ![Issue 4.1](./assets/Issue4.1.jpg) |
+| I05 | #7 | Urban and rural population breakdown for each region. | Yes | ![Issue 4.2](./assets/Issue4.2.jpg) |
+| I06 | #8 | Urban and rural population breakdown for each country. | Yes | ![Issue 4.3](./assets/Issue4.3.jpg) |
+| I07 | #9 | Top N populated countries in the world. | Yes | ![Issue 1.4](./assets/Issue1.4.jpg) |
+| I08 | #10 | Top N populated countries in a continent. | Yes | ![Issue 1.5](./assets/Issue1.5.jpg) |
+| I09 | #11 | Top N populated countries in a region. | Yes | ![Issue 1.6](./assets/Issue1.6.jpg) |
+| I10 | #12 | All the cities in the world organised by population. | Yes | ![Issue 2.1](./assets/Issue2.1.jpg) |
+| I11 | #13 | All the cities in a continent organised by population. | Yes | ![Issue 2.2](./assets/Issue2.2.jpg) |
+| I12 | #14 | All the cities in a region organised by population. | Yes | ![Issue 2.3](./assets/Issue2.3.jpg) |
+| I13 | #15 | All the cities in a country organised by population. | Yes | ![Issue 2.4](./assets/Issue2.4.jpg) |
+| I14 | #16 | All the cities in a district organised by population. | Yes | ![Issue 2.5](./assets/Issue2.5.jpg) |
+| I15 | #17 | Top N populated cities in the world. | Yes | ![Issue 2.6](./assets/Issue2.6.jpg) |
+| I16 | #18 | Top N populated cities in a continent. | Yes | ![Issue 2.7](./assets/Issue2.7.jpg) |
+| I17 | #19 | Top N populated cities in a region. | Yes | ![Issue 2.8](./assets/Issue2.8.jpg) |
+| I18 | #20 | Top N populated cities in a country. | Yes | ![Issue 2.9](./assets/Issue2.9.jpg) |
+| I19 | #21 | Top N populated cities in a district. | Yes | ![Issue 2.10](./assets/Issue2.10.jpg) |
+| I20 | #22 | All the capital cities in the world organised by population. | Yes | ![Issue 3.1](./assets/Issue3.1.jpg) |
+| I21 | #23 | All the capital cities in a continent organised by population. | Yes | ![Issue 3.2](./assets/Issue3.2.jpg) |
+| I22 | #24 | All the capital cities in a region organised by population. | Yes | ![Issue 3.3](./assets/Issue3.3.jpg) |
+| I23 | #25 | Top N populated capital cities in the world. | Yes | ![Issue 3.4](./assets/Issue3.4.jpg) |
+| I24 | #26 | Top N populated capital cities in a continent. | Yes | ![Issue 3.5](./assets/Issue3.5.jpg) |
+| I25 | #27 | Top N populated capital cities in a region. | Yes | ![Issue 3.6](./assets/Issue3.6.jpg) |
+| I26 | #28 | Total population of the world. | Yes | ![Issue 4.4](./assets/Issue4.4.jpg) |
+| I27 | #29 | Total population of a continent. | Yes | ![Issue 4.5](./assets/Issue4.5.jpg) |
+| I28 | #30 | Total population of a region. | Yes | ![Issue 4.6](./assets/Issue4.6.jpg) |
+| I29 | #31 | Total population of a country. | Yes | ![Issue 4.7](./assets/Issue4.7.jpg) |
+| I30 | #32 | Total population of a district. | Yes | ![Issue 4.8](./assets/Issue4.8.jpg) |
+| I31 | #33 | Total population of a city. | Yes | ![Issue 4.9](./assets/Issue4.9.jpg) |
+| I32 | #34 | Major global languages (Chinese, English, Hindi, Spanish and Arabic) with total speaker populations. | Yes | ![Issue 5](./assets/Issue5.jpg) |
