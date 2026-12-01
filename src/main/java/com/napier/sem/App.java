@@ -1,13 +1,13 @@
 package com.napier.sem;
 
 /*
- * Main application class for the World Database System.
+- Main application class for the World Database System.
  *
- * Handles database connectivity, user navigation, report selection,
- * input validation and displaying report results.
+- Handles database connectivity, user navigation, report selection,
+- input validation and displaying report results.
  *
- * Provides access to country, city, capital city, population
- * and language statistics using the MySQL World database.
+- Provides access to country, city, capital city, population
+- and language statistics using the MySQL World database.
  */
 
 import report.CountryReports;
@@ -32,11 +32,16 @@ public class App {
     // Establishes a MySQL database connection with retry attempts.
     // Accepts the database host and connection delay as parameters.
     public void connect(String location, int delay) {
+        connect(location, delay, "com.mysql.cj.jdbc.Driver");
+    }
+
+    // Testable overload accepting driver class name
+    public void connect(String location, int delay, String driver) {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
+            Class.forName(driver);
         } catch (ClassNotFoundException e) {
             System.out.println("Could not load SQL driver");
-            System.exit(-1);
+            return;
         }
 
         int retries = 10;
@@ -64,32 +69,19 @@ public class App {
             try {
                 con.close();
             } catch (Exception e) {
-                System.out.println("Error closing connection to database");
+                System.out.println("Error closing connection to database : " + e.getMessage());
             }
         }
     }
 
-    //Main method
+    // Main method
     public static void main(String[] args) {
 
         App a = new App();
 
         // Connect to database using command line arguments or default to localhost
-        String dbHost = System.getenv("DB_HOST");
-        int delay = 1000;
-
-        // Default for local execution
-        if (dbHost == null || dbHost.isEmpty()) {
-            dbHost = "localhost:3307";
-        }
-
-        // Allow command-line arguments to override defaults
-        if (args.length >= 1) {
-            dbHost = args[0];
-        }
-        if (args.length >= 2) {
-            delay = Integer.parseInt(args[1]);
-        }
+        String dbHost = resolveDbHost(System.getenv("DB_HOST"), args);
+        int delay = (args.length >= 2) ? Integer.parseInt(args[1]) : 1000;
         a.connect(dbHost, delay);
 
         if (a.con == null) {
@@ -155,6 +147,15 @@ public class App {
 
         scanner.close();
         a.disconnect();
+    }
+
+    // Resolves the database host from environment variable, CLI args, or local default
+    private static String resolveDbHost(String envHost, String[] args) {
+        String dbHost = (envHost == null || envHost.isEmpty()) ? "localhost:3307" : envHost;
+        if (args.length >= 1) {
+            dbHost = args[0];
+        }
+        return dbHost;
     }
 
     // COUNTRY INFORMATION

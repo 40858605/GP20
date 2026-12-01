@@ -286,7 +286,9 @@ public class AppIntegrationTest {
                         "4\n0\n" +
                         "4\n-1\n" +
                         "5\n\n5\n" +
+                        "5\nAsia\n0\n" +
                         "6\n\n5\n" +
+                        "6\nSoutheast Asia\n0\n" +
                         "0\n" +
 
                         "2\n" +
@@ -298,9 +300,13 @@ public class AppIntegrationTest {
                         "6\n0\n" +
                         "6\n-1\n" +
                         "7\n\n5\n" +
+                        "7\nAsia\n0\n" +
                         "8\n\n5\n" +
+                        "8\nSoutheast Asia\n0\n" +
                         "9\n\n5\n" +
+                        "9\nMyanmar\n0\n" +
                         "10\n\n5\n" +
+                        "10\nYangon\n0\n" +
                         "0\n" +
 
                         "3\n" +
@@ -310,7 +316,9 @@ public class AppIntegrationTest {
                         "4\n0\n" +
                         "4\n-1\n" +
                         "5\n\n5\n" +
+                        "5\nAsia\n0\n" +
                         "6\n\n5\n" +
+                        "6\nSoutheast Asia\n0\n" +
                         "0\n" +
 
                         "4\n" +
@@ -331,36 +339,17 @@ public class AppIntegrationTest {
 
         String output = runApplication(simulatedInput);
 
-        assertTrue(output.contains("Invalid option."),
-                "Invalid submenu selections should be handled.");
+        assertTrue(output.contains("Invalid option."));
+        assertTrue(output.contains("Invalid option. Please select 0-5."));
+        assertTrue(output.contains("Continent cannot be empty."));
+        assertTrue(output.contains("Region cannot be empty."));
+        assertTrue(output.contains("Please enter a number greater than zero."));
+        assertTrue(output.contains("Please enter valid details."));
+        assertTrue(output.contains("No matching cities found."));
+        assertTrue(output.contains("City not found."));
 
-        assertTrue(output.contains("Invalid option. Please select 0-5."),
-                "Invalid main menu selections should be handled.");
-
-        assertTrue(output.contains("Continent cannot be empty."),
-                "Empty continent input should be rejected.");
-
-        assertTrue(output.contains("Region cannot be empty."),
-                "Empty region input should be rejected.");
-
-        assertTrue(output.contains("Please enter a number greater than zero."),
-                "Zero and negative Top N values should be rejected.");
-
-        assertTrue(output.contains("Please enter valid details."),
-                "Invalid Top N details should be rejected.");
-
-        assertTrue(output.contains("No matching cities found."),
-                "A nonexistent country should produce no matching cities.");
-
-        assertTrue(output.contains("City not found."),
-                "A nonexistent city should produce the City not found message.");
-
-        // Test unexpected end of input separately.
         String eofOutput = runApplication("");
-
-        assertTrue(eofOutput.contains(
-                        "No interactive input detected. Exiting..."),
-                "Application should handle unexpected end of input.");
+        assertTrue(eofOutput.contains("No interactive input detected. Exiting..."));
     }
 
     // Additional Test 7: EOF inside each submenu
@@ -396,30 +385,46 @@ public class AppIntegrationTest {
     void testEOFWhileRequestingDetails() {
 
         String[] simulatedInputs = {
-                "1\n2\n", // Country: continent
-                "1\n4\n", // Country: Top N
-                "1\n5\n", // Country: continent and Top N
-                "1\n6\n", // Country: region and Top N
+                "1\n2\n",                 // Country: continent
+                "1\n3\n",                 // Country: region
+                "1\n4\n",                 // Country: Top N
+                "1\n5\n",                 // Country: continent (Top N)
+                "1\n5\nAsia\n",           // Country: Top N after continent
+                "1\n6\n",                 // Country: region (Top N)
+                "1\n6\nSoutheast Asia\n", // Country: Top N after region
 
-                "2\n2\n", // City: continent
-                "2\n4\n", // City: country
-                "2\n6\n", // City: Top N
-                "2\n9\n", // City: country and Top N
+                "2\n2\n",                 // City: continent
+                "2\n3\n",                 // City: region
+                "2\n4\n",                 // City: country
+                "2\n5\n",                 // City: district
+                "2\n6\n",                 // City: Top N
+                "2\n7\n",                 // City: continent (Top N)
+                "2\n7\nAsia\n",           // City: Top N after continent
+                "2\n8\n",                 // City: region (Top N)
+                "2\n8\nSoutheast Asia\n", // City: Top N after region
+                "2\n9\n",                 // City: country (Top N)
+                "2\n9\nMyanmar\n",        // City: Top N after country
+                "2\n10\n",                // City: district (Top N)
+                "2\n10\nYangon\n",        // City: Top N after district
 
-                "3\n2\n", // Capital: continent
-                "3\n4\n", // Capital: Top N
-                "3\n5\n", // Capital: continent and Top N
+                "3\n2\n",                 // Capital: continent
+                "3\n3\n",                 // Capital: region
+                "3\n4\n",                 // Capital: Top N
+                "3\n5\n",                 // Capital: continent (Top N)
+                "3\n5\nAsia\n",           // Capital: Top N after continent
+                "3\n6\n",                 // Capital: region (Top N)
+                "3\n6\nSoutheast Asia\n", // Capital: Top N after region
 
-                "4\n5\n", // Population: continent
-                "4\n9\n"  // Population: city
+                "4\n5\n",                 // Population: continent
+                "4\n6\n",                 // Population: region
+                "4\n7\n",                 // Population: country
+                "4\n8\n",                 // Population: district
+                "4\n9\n"                  // Population: city
         };
 
         for (String input : simulatedInputs) {
-
             String output = runApplication(input);
-
-            assertTrue(output.contains(
-                            "No interactive input detected. Exiting..."),
+            assertTrue(output.contains("No interactive input detected. Exiting..."),
                     "Application should handle EOF while requesting report details.");
         }
     }
@@ -446,4 +451,27 @@ public class AppIntegrationTest {
         assertTrue(output.contains("Thank you for using World Database System!"),
                 "Application should continue and exit normally after invalid Top N input.");
     }
+
+    @Test
+    void testMainWithDefaultArguments() {
+        InputStream originalIn = System.in;
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        try {
+            System.setIn(new ByteArrayInputStream("0\n".getBytes(StandardCharsets.UTF_8)));
+            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+
+            App.main(new String[]{});
+        } finally {
+            System.setIn(originalIn);
+            System.setOut(originalOut);
+        }
+
+        assertTrue(output.toString(StandardCharsets.UTF_8)
+                        .contains("Thank you for using World Database System!"),
+                "Application should connect using default host and delay.");
+    }
+
+    
 }
