@@ -69,7 +69,7 @@ public class App {
             try {
                 con.close();
             } catch (Exception e) {
-                System.out.println("Error closing connection to database");
+                System.out.println("Error closing connection to database : " + e.getMessage());
             }
         }
     }
