@@ -1,10 +1,11 @@
 package com.napier.sem;
 
 /*
- * Unit tests for model class getters and setters.
- * Verifies that Country, City, PopulationBreakdown and Language
- * correctly store, retrieve and update their field values.
- * Also checks the recalculation of urban and rural population percentages.
+- Unit tests for model class getters and setters.
+- Verifies that Country, City, CapitalCity, PopulationBreakdown and Language
+- correctly store, retrieve and update their field values.
+- Also checks CapitalCity string formatting and recalculation of urban and
+- rural population percentages.
  */
 
 import org.junit.jupiter.api.Test;
@@ -70,6 +71,35 @@ public class ModelGetterSetterTests {
         assertEquals("Myanmar", city.getCountry());
         assertEquals("Mandalay", city.getDistrict());
         assertEquals(1500000, city.getPopulation());
+    }
+
+    // Tests constructor, toString, getters and setters for CapitalCity fields.
+    @Test
+    void testCapitalCityGettersAndSetters() {
+        CapitalCity capitalCity = new CapitalCity(
+                "Naypyidaw", "Myanmar", 924608L
+        );
+
+        // Verify the initial field values.
+        assertEquals("Naypyidaw", capitalCity.getName());
+        assertEquals("Myanmar", capitalCity.getCountry());
+        assertEquals(924608L, capitalCity.getPopulation());
+
+        // Verify formatted toString output.
+        assertEquals(
+                String.format("%-35s %-35s %-12d", "Naypyidaw", "Myanmar", 924608L),
+                capitalCity.toString()
+        );
+
+        // Update the capital city fields.
+        capitalCity.setName("Bangkok");
+        capitalCity.setCountry("Thailand");
+        capitalCity.setPopulation(8280925L);
+
+        // Verify the updated field values.
+        assertEquals("Bangkok", capitalCity.getName());
+        assertEquals("Thailand", capitalCity.getCountry());
+        assertEquals(8280925L, capitalCity.getPopulation());
     }
 
     // Tests getters and setters for PopulationBreakdown fields.

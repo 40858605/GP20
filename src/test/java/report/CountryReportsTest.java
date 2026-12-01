@@ -15,6 +15,12 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
+import java.lang.reflect.Proxy;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class CountryReportsTest {
     static CountryReports countryReports;
@@ -142,5 +148,90 @@ public class CountryReportsTest {
         Country country = new Country("MMR", "Myanmar", "Asia", "Southeast Asia", 54409800, "Naypyidaw");
         countries.add(country);
         CountryReports.printResults(countries);
+    }
+
+    // Helper: creates a mock Connection whose ResultSet.next() either throws SQLException or returns false
+    private Connection createMockConnection(boolean throwSqlException) {
+        ResultSet mockResultSet = (ResultSet) Proxy.newProxyInstance(
+                ResultSet.class.getClassLoader(),
+                new Class<?>[]{ResultSet.class},
+                (proxy, method, args) -> {
+                    if ("next".equals(method.getName())) {
+                        if (throwSqlException) {
+                            throw new SQLException("Simulated SQL error");
+                        }
+                        return false;
+                    }
+                    return null;
+                }
+        );
+
+        PreparedStatement mockPreparedStatement = (PreparedStatement) Proxy.newProxyInstance(
+                PreparedStatement.class.getClassLoader(),
+                new Class<?>[]{PreparedStatement.class},
+                (proxy, method, args) -> {
+                    if ("executeQuery".equals(method.getName())) {
+                        return mockResultSet;
+                    }
+                    return null;
+                }
+        );
+
+        Statement mockStatement = (Statement) Proxy.newProxyInstance(
+                Statement.class.getClassLoader(),
+                new Class<?>[]{Statement.class},
+                (proxy, method, args) -> {
+                    if ("executeQuery".equals(method.getName())) {
+                        return mockResultSet;
+                    }
+                    return null;
+                }
+        );
+
+        return (Connection) Proxy.newProxyInstance(
+                Connection.class.getClassLoader(),
+                new Class<?>[]{Connection.class},
+                (proxy, method, args) -> {
+                    if ("createStatement".equals(method.getName())) {
+                        return mockStatement;
+                    }
+                    if ("prepareStatement".equals(method.getName())) {
+                        return mockPreparedStatement;
+                    }
+                    return null;
+                }
+        );
+    }
+
+    // Covers all 13 catch (SQLException e) blocks and try-with-resources exception paths
+    @Test
+    void testAllReportMethodsHandleSqlException() {
+        Connection failingCon = createMockConnection(true);
+
+        assertTrue(countryReports.getAllCountriesByPopulation(failingCon).isEmpty());
+        assertTrue(countryReports.getCountriesInContinentByPopulation(failingCon, "Asia").isEmpty());
+        assertTrue(countryReports.getCountriesInRegionByPopulation(failingCon, "Southeast Asia").isEmpty());
+        assertTrue(countryReports.getUrbanRuralByContinent(failingCon).isEmpty());
+        assertTrue(countryReports.getUrbanRuralByRegion(failingCon).isEmpty());
+        assertTrue(countryReports.getUrbanRuralByCountry(failingCon).isEmpty());
+        assertTrue(countryReports.getTopNCountriesByPopulation(failingCon, 5).isEmpty());
+        assertTrue(countryReports.getTopNCountriesInContinentByPopulation(failingCon, "Asia", 5).isEmpty());
+        assertTrue(countryReports.getTopNCountriesInRegionByPopulation(failingCon, "Southeast Asia", 5).isEmpty());
+
+        assertEquals(0, countryReports.getTotalWorldPopulation(failingCon));
+        assertEquals(0, countryReports.getTotalPopulationOfContinent(failingCon, "Asia"));
+        assertEquals(0, countryReports.getTotalPopulationOfRegion(failingCon, "Southeast Asia"));
+        assertEquals(0, countryReports.getTotalPopulationOfCountry(failingCon, "Myanmar"));
+    }
+
+    // Covers rset.next() == false and fallback return 0 in total population methods
+    @Test
+    void testTotalPopulationMethodsEmptyResultSet() {
+        Connection emptyResultCon = createMockConnection(false);
+
+        assertEquals(0, countryReports.getTotalWorldPopulation(emptyResultCon));
+        assertEquals(0, countryReports.getTotalPopulationOfContinent(emptyResultCon, "Asia"));
+        assertEquals(0, countryReports.getTotalPopulationOfRegion(emptyResultCon, "Southeast Asia"));
+        assertEquals(0, countryReports.getTotalPopulationOfCountry(emptyResultCon, "Myanmar"));
     }
 }
